@@ -30,7 +30,10 @@ python -m venv .venv
 
 pip install -r requirements.txt
 
-# Create a .env file in the project root and add at least GROQ_API_KEY.
+# Generate a secret for Chainlit's login sessions
+chainlit create-secret
+
+# Create a .env file in the project root with at least GROQ_API_KEY and CHAINLIT_AUTH_SECRET.
 chainlit run app.py
 ```
 
@@ -38,6 +41,7 @@ Example `.env` (there is no tracked `.env.example` file):
 
 ```env
 GROQ_API_KEY=your_groq_key_here
+CHAINLIT_AUTH_SECRET=output_of_chainlit_create-secret
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langsmith_key_here
 LANGCHAIN_PROJECT=research-agent
@@ -52,6 +56,7 @@ On first document upload, the local `all-MiniLM-L6-v2` embedding model is downlo
 | Variable | Required | Description |
 |---|---|---|
 | `GROQ_API_KEY` | Yes | Groq API key used for the `ChatGroq` LLM, Whisper transcription, and PlayAI text-to-speech |
+| `CHAINLIT_AUTH_SECRET` | Yes | Secret used to sign login sessions; Chainlit's password authentication will not work without it. Generate one with `chainlit create-secret` |
 | `LANGCHAIN_TRACING_V2` | Optional | Set `true` to enable LangSmith tracing |
 | `LANGCHAIN_API_KEY` | Optional | LangSmith API key |
 | `LANGCHAIN_PROJECT` | Optional | LangSmith project name |
